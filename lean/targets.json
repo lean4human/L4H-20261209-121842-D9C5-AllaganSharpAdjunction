@@ -9,5 +9,37 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-121842-D9C5-AllaganSharpAdjunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $s\\ge 1$ and $0\\le d\\le s$ be integers. Let $\\mathcal{A}$ be a finite indexed family of $s$-element sets of colours, and let $D$ be a $d$-element set of colours. Write $\\mathcal{A}^{+}$ for the family obtained by adjoining $D$ as a new indexed member and set $t=d/s$. Does the inequality\n\n$$\nW_s(\\mathcal{A}^{+})\\ge (1-e^{-t})W_s(\\mathcal{A})\n$$\n\nhold for every such choice?",
+          "title": "Allagan et al., Conjecture 8.3 on sharp adjunction of a list",
+          "value": "The conjecture tests whether the best uniform lower factor for adjoining a list to a disjoint family also holds for overlapping families. Section 8 relates such a factor to bounds on the weight in terms of the vertex-cover number of the intersection graph."
+        },
+        "zh": {
+          "statement": "设 $s\\ge 1$ 且 $0\\le d\\le s$，其中 $s,d$ 为整数。设 $\\mathcal{A}$ 是由 $s$ 元颜色集合组成的有限有指标族，$D$ 是一个 $d$ 元颜色集合。记 $\\mathcal{A}^{+}$ 为把 $D$ 作为具有新指标的成员加入 $\\mathcal{A}$ 后所得的族，并令 $t=d/s$。是否对每组这样的选择都有\n\n$$\nW_s(\\mathcal{A}^{+})\\ge (1-e^{-t})W_s(\\mathcal{A})\\,?\n$$",
+          "title": "Allagan 等人的猜想 8.3（列表添接的锐不等式）",
+          "value": "猜想检验两两不交的列表族在添接时的统一最优下界因子，是否也适用于有交叠的列表族。原文第 8 节说明这类因子如何导出以列表交图的顶点覆盖数表示的权重下界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Julian Allagan",
+          "Benkam Bobga Jr.",
+          "Kevin Pereyra",
+          "Fidele F. Ngwane",
+          "Shanzhen Gao"
+        ],
+        "locator": "§8, Conjecture 8.3 (Sharp adjunction), p. 36. The original weight is defined in §1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Allagan et al. propose the general factor in Conjecture 8.3. Their Lemma 7.9 gives the lower factor t/(1+t−1/s) for t > 0, and Proposition 7.10 proves the exponential bound with limiting sharpness for pairwise disjoint base lists. TrureTuring records a refutation of the full conjecture via an example with eight base lists at s = d = 3. The weights before and after adjunction are 32/81 and 20/81, respectively.",
+        "revision": "616eba1ca004465309fb31343ac5ff667902cdc4",
+        "sha256": "87e100cf5a5f024a7fdc96ced75e1825c6360b1084d38ec4aa0028e6628b2e94"
+      },
+      "state": "preparing",
+      "target_digest": "13c23b8386ec8ad2523b3632be54e7788d03d0ebed8af6ca1505ab059ad48bcb"
+    }
+  }
 }
