@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base family can be empty and the appended set can be empty or full-sized. It may use any colours in the chosen palette.",
+      "clause": "indexed-inputs",
+      "conclusion": "The inequalities and equalities in the binder supply the domain of the concluding sharp adjunction comparison.",
+      "definitions": "A list of finite colour sets represents an indexed family with multiplicity. A singleton list adds a new index for the appended set.",
+      "dependencies": "The finite union of the colours used before and after adjunction can be relabelled bijectively in a finite ordinal.",
+      "hypotheses": "Natural cardinalities encode nonnegativity. The remaining restrictions are positivity of the base size, the upper bound on the new size and both exact size requirements.",
+      "nonvacuity": "A positive finite palette with a singleton base list and a singleton append already satisfies the size hypotheses.",
+      "quantifiers": "Lean universally binds the palette size, the two cardinalities, the indexed base family and the appended colour set.",
+      "scope_and_credit": "All five authors quantify over finite indexed families. Pairwise disjointness is a hypothesis of their partial result about disjoint lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Any unused colour can be removed from a hitting set while preserving each required intersection. Minimal hitting sets therefore lie in the union.",
+      "clause": "minimal-hitting-sets",
+      "conclusion": "Filtering the palette powerset by hitting and the subset test leaves exactly the inclusion-minimal hitting sets.",
+      "definitions": "Nonempty intersection expresses hitting. A hitting subset of the candidate is required to equal the candidate.",
+      "dependencies": "The construction uses the finite powerset, list membership, intersection and ordinary subset inclusion.",
+      "hypotheses": "The hitting predicate applies to finite families of finite sets and imposes no size restrictions beyond the surrounding conjecture.",
+      "nonvacuity": "A family with one nonempty member has as its minimal hitting sets the singleton subsets of that member.",
+      "quantifiers": "The hitting predicate tests every indexed member, and the minimality test ranges over every subset of the candidate.",
+      "scope_and_credit": "This is the inclusion-minimal convention defined by the paper in section one. It allows minimal hitting sets of different cardinalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty family contributes the weight of the empty set alone. A family with an empty member gives an empty sum.",
+      "clause": "weight-normalization",
+      "conclusion": "The real finite sum gives the paper weight for the two families entering the comparison.",
+      "definitions": "The real reciprocal of the base size raised to the cardinality of the hitting set is the term with the negative cardinality exponent.",
+      "dependencies": "The weight uses the hitting predicate, finite powerset filtering, cardinality, real powers with a natural exponent and reciprocal.",
+      "hypotheses": "The base size is positive in the conjecture and is passed to both weight calls, including when the appended set is shorter.",
+      "nonvacuity": "For a family consisting of one full-sized list, its singleton hitting sets contribute a total weight of one.",
+      "quantifiers": "The weight sums once over each distinct minimal hitting set of the family at the given positive base size.",
+      "scope_and_credit": "The normalization comes from section one, which explicitly extends it to shortened lists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty appended set forces zero on both sides. The full-size case remains among the universally quantified cases.",
+      "clause": "adjunction-inequality",
+      "conclusion": "Lean places the old weight multiplied by one minus the exponential of the negative ratio on the lower side, with the appended weight on the upper side.",
+      "definitions": "The new family is formed by appending one list entry, and the ratio of cardinalities is computed in the real numbers before applying the exponential.",
+      "dependencies": "The statement uses the finite-family weight and the real exponential. The proof of its negation is a separate registered declaration.",
+      "hypotheses": "The base sets have the same positive size and the appended set has any nonnegative size up to that size.",
+      "nonvacuity": "The hypothesis is satisfiable for positive base sizes. The registered refutation uses an allowed full-size appended set.",
+      "quantifiers": "The concluding comparison is required for every permitted family and appended set, with no structural restriction on their intersections.",
+      "scope_and_credit": "This is the five paper authors’ full sharp adjunction conjecture. Their weaker general bound and disjoint-family theorem give background, and Trureturing supplies the later refutation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty family the empty set hits vacuously and is the only minimal candidate. An empty member makes every intersection with it empty.",
+      "clause": "empty-and-repeated-lists",
+      "conclusion": "The hitting filter yields the stipulated weights of one for an empty family and zero for a family containing an empty set.",
+      "definitions": "Appended sets sit in the shared colour palette and have their own list index. Minimal hitting sets are counted as sets of colours.",
+      "dependencies": "The base list representation preserves index multiplicity and the weight follows from the subset test and the empty sum convention.",
+      "hypotheses": "There is no distinctness or intersection condition on the members, and there is no containment condition on the appended set.",
+      "nonvacuity": "The conventions coexist with nonempty overlapping families and with appended sets that introduce colours outside the base union.",
+      "quantifiers": "The base list ranges over all finite lengths and every indexed entry is tested, including whenever two entries are equal.",
+      "scope_and_credit": "These conventions agree with section one and the universal scope in section eight. They impose no extra obligations on which inputs are admissible.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b84372d9812a7e16d39ebab5be7665d2664e5249c40fd6be4a1183e97620644",
+  "repository": "lean4human/L4H-20261209-121842-D9C5-AllaganSharpAdjunction",
+  "reviewer_operation": "site-review-IdGxwyVov9ZLaeXo85FW0_SG4TbRrXTFmsVB7Eieixc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript reproduces the complete input and inequality in section eight, Conjecture 8.3, and the weight and edge conventions from section one. The Lean quantifiers range over every finite indexed family and permitted appended colour set, since the finite union of used colours admits a bijective relabelling in a finite ordinal. The hitting filter encodes inclusion minimality and removes the effect of unused colours. The same original size normalizes both weights, the size ratio is real, and the comparison has the original lower-bound direction. The paper’s weaker general factor and disjoint-case result and the later Trureturing negation are credited as separate contributions.",
+  "source_digest": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816",
+  "target_id": "proposition"
+}

@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $s\\ge 1$ and $0\\le d\\le s$ be integers. Let $\\mathcal{A}$ be a finite indexed family of $s$-element sets of colours, and let $D$ be a $d$-element set of colours. Write $\\mathcal{A}^{+}$ for the family obtained by adjoining $D$ as a new indexed member and set $t=d/s$. Does the inequality",
+      "id": "indexed-inputs",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n s d : ℕ) (A : List (Finset (Fin n))) (D : Finset (Fin n)),\n    1 ≤ s → d ≤ s → (∀ L ∈ A, L.card = s) → D.card = d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite indexed family $\\mathcal{F}$, let $\\mathcal{H}(\\mathcal{F})$ be its inclusion-minimal hitting sets, where a hitting set is a subset of the union of the family that meets every member.",
+      "id": "minimal-hitting-sets",
+      "lean_fragment": "def allaganHits {n : ℕ} (A : List (Finset (Fin n))) (T : Finset (Fin n)) : Prop :=\n  ∀ L ∈ A, (T ∩ L).Nonempty\n\n/-- The weight of the minimal hitting sets, normalized by the original list size. -/\nnoncomputable def allaganWeight {n : ℕ} (s : ℕ) (A : List (Finset (Fin n))) : ℝ :=\n  letI := Classical.propDecidable\n  ∑ T ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun T => allaganHits A T ∧ ∀ Q ⊆ T, allaganHits A Q → Q = T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nW_s(\\mathcal{F})=\\sum_{T\\in\\mathcal{H}(\\mathcal{F})}s^{-|T|}.\n$$\n\nThe same $s$ is used for both weights.",
+      "id": "weight-normalization",
+      "lean_fragment": "noncomputable def allaganWeight {n : ℕ} (s : ℕ) (A : List (Finset (Fin n))) : ℝ :=\n  letI := Classical.propDecidable\n  ∑ T ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun T => allaganHits A T ∧ ∀ Q ⊆ T, allaganHits A Q → Q = T), ((s : ℝ) ^ T.card)⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $s\\ge 1$ and $0\\le d\\le s$ be integers. Let $\\mathcal{A}$ be a finite indexed family of $s$-element sets of colours, and let $D$ be a $d$-element set of colours. Write $\\mathcal{A}^{+}$ for the family obtained by adjoining $D$ as a new indexed member and set $t=d/s$. Does the inequality\n\n$$\nW_s(\\mathcal{A}^{+})\\ge (1-e^{-t})W_s(\\mathcal{A})\n$$\n\nhold for every such choice?",
+      "id": "adjunction-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n s d : ℕ) (A : List (Finset (Fin n))) (D : Finset (Fin n)),\n    1 ≤ s → d ≤ s → (∀ L ∈ A, L.card = s) → D.card = d →\n      (1 - Real.exp (-((d : ℝ) / s))) * allaganWeight s A ≤\n        allaganWeight s (A ++ [D])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The indexed members of $\\mathcal{A}$ may repeat or overlap, and $D$ may introduce new colours. The empty family has weight $1$, and a family containing an empty member has weight $0$.",
+      "id": "empty-and-repeated-lists",
+      "lean_fragment": "def allaganHits {n : ℕ} (A : List (Finset (Fin n))) (T : Finset (Fin n)) : Prop :=\n  ∀ L ∈ A, (T ∩ L).Nonempty\n\n/-- The weight of the minimal hitting sets, normalized by the original list size. -/\nnoncomputable def allaganWeight {n : ℕ} (s : ℕ) (A : List (Finset (Fin n))) : ℝ :=\n  letI := Classical.propDecidable\n  ∑ T ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun T => allaganHits A T ∧ ∀ Q ⊆ T, allaganHits A Q → Q = T), ((s : ℝ) ^ T.card)⁻¹\n\n/-- Allagan et al., Conjecture 8.3 (sharp adjunction). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n s d : ℕ) (A : List (Finset (Fin n))) (D : Finset (Fin n)),\n    1 ≤ s → d ≤ s → (∀ L ∈ A, L.card = s) → D.card = d →\n      (1 - Real.exp (-((d : ℝ) / s))) * allaganWeight s A ≤\n        allaganWeight s (A ++ [D])",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-edc3ba034f52383d20802dbea2ab49bbce8f6f9c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the full finite indexed question. It measures both families using the original list size and compares the new weight with the old weight multiplied by one minus the exponential of the negative ratio of appended to original list size.",
+      "credit": "Julian Allagan, Benkam Bobga Jr., Kevin Pereyra, Fidele F. Ngwane and Shanzhen Gao posed the conjecture and established a weaker general factor and the disjoint case. Trureturing supplied a full refutation by appending a three-element list to eight three-element lists. The respective weights before and after are thirty-two eighty-firsts and twenty eighty-firsts.",
+      "motivation": "The authors ask whether the sharp lower factor for adjoining a list to pairwise disjoint lists also holds when the original lists overlap. Such a factor would give a weight bound by restoring the lists indexed by a vertex cover of the intersection graph.",
+      "statement": "Let $s\\ge 1$ and $0\\le d\\le s$ be integers. Let $\\mathcal{A}$ be a finite indexed family of $s$-element sets of colours, and let $D$ be a $d$-element set of colours. Write $\\mathcal{A}^{+}$ for the family obtained by adjoining $D$ as a new indexed member and set $t=d/s$. Does the inequality\n\n$$\nW_s(\\mathcal{A}^{+})\\ge (1-e^{-t})W_s(\\mathcal{A})\n$$\n\nhold for every such choice?",
+      "title": "Allagan et al., Conjecture 8.3 on sharp adjunction of a list"
+    },
+    "zh": {
+      "contribution": "Lean 命题覆盖任意有限有指标族，并用原列表大小归一化两边的权重。添接后的权重至少应为原权重乘以下界因子。该因子等于一减去添接列表大小与原列表大小之比的相反数的指数值。",
+      "credit": "Julian Allagan、Benkam Bobga Jr.、Kevin Pereyra、Fidele F. Ngwane 和 Shanzhen Gao 提出该猜想，并证明较弱的一般下界及原列表两两不交的情形。Trureturing 用八个三元列表作原族并添接一个三元列表，否证完整猜想。添接前后的权重依次为八十一分之三十二和八十一分之二十。",
+      "motivation": "作者询问，给两两不交的列表族添接一个列表时得到的锐下界因子，是否也适用于原列表相交的情形。若该因子普遍成立，可以通过逐次添回列表交图的顶点覆盖所对应的列表，得到权重下界。",
+      "statement": "设 $s\\ge 1$ 且 $0\\le d\\le s$，其中 $s,d$ 为整数。设 $\\mathcal{A}$ 是由 $s$ 元颜色集合组成的有限有指标族，$D$ 是一个 $d$ 元颜色集合。记 $\\mathcal{A}^{+}$ 为把 $D$ 作为具有新指标的成员加入 $\\mathcal{A}$ 后所得的族，并令 $t=d/s$。是否对每组这样的选择都有\n\n$$\nW_s(\\mathcal{A}^{+})\\ge (1-e^{-t})W_s(\\mathcal{A})\\,?\n$$",
+      "title": "Allagan 等人的猜想 8.3（列表添接的锐不等式）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-121842-D9C5-AllaganSharpAdjunction",
+  "review_scope": {
+    "boundary_cases": "An empty base family and an empty appended set are included. The shared palette may contain new or unused colours, and repeated lists are permitted.",
+    "correspondence": {
+      "conclusion": "The new weight is at least the old weight times one minus the real exponential of the negative size ratio.",
+      "correspondence": "A list of finite subsets of a finite palette preserves indexed membership and repetitions. Relabelling the used colours preserves intersections, cardinalities and minimality.",
+      "definitions": "An inclusion-minimal hitting set meets every member and has no proper hitting subset. The weight is the sum of reciprocal powers of the original list size, with exponent equal to the cardinality of each such set.",
+      "hypotheses": "The finite indexed base family has positive uniform size. The new list is a set of colours with size between zero and the original size.",
+      "reviewer": "site-review-IdGxwyVov9ZLaeXo85FW0_SG4TbRrXTFmsVB7Eieixc",
+      "scope": "The proposition retains the original authors’ full conjecture and its universal range. The later full refutation is credited separately from the original question and the partial results.",
+      "source_statement": "The complete sharp adjunction conjecture on page thirty-six of the versioned paper asks for an exponential lower factor for every permitted indexed family and appended list."
+    },
+    "dependencies": "Section one of the original paper defines the weight. The Lean target uses finite sets, their powersets and the real exponential, and the refutation relies on its own fixed upstream module.",
+    "domains": "The palette size and the two list sizes are natural numbers. Weight and the exponential comparison are real-valued.",
+    "nonvacuity": "One can take a single original singleton list and append a singleton. The registered refutation also gives an instance satisfying all cardinality hypotheses.",
+    "preparer": "site-publication-edc3ba034f52383d20802dbea2ab49bbce8f6f9c",
+    "reviewer": "site-review-IdGxwyVov9ZLaeXo85FW0_SG4TbRrXTFmsVB7Eieixc",
+    "source_sha256": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816",
+    "target_digest": "13c23b8386ec8ad2523b3632be54e7788d03d0ebed8af6ca1505ab059ad48bcb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Julian Allagan",
+      "Benkam Bobga Jr.",
+      "Kevin Pereyra",
+      "Fidele F. Ngwane",
+      "Shanzhen Gao"
+    ],
+    "locator": "§8, Conjecture 8.3 (Sharp adjunction), p. 36. The original weight is defined in §1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Allagan and coauthors proposed the general factor in Conjecture 8.3. For a nonempty appended list, Lemma 7.9 gives the ratio of the appended list size to the original list size divided by one plus that ratio minus the reciprocal of the original list size. Proposition 7.10 proves the exponential bound and its limiting sharpness for pairwise disjoint original lists. Trureturing refutes the full conjecture with eight original lists of size three and an appended list of size three. The weights before and after adjunction are thirty-two over eighty-one and twenty over eighty-one, respectively.",
+    "revision": "edc3ba034f52383d20802dbea2ab49bbce8f6f9c",
+    "sha256": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816"
+  },
+  "source_digest": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816",
+  "sources": {
+    "README.md": {
+      "sha256": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Exp\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- A colour set meets every list of the indexed family. -/\ndef allaganHits {n : ℕ} (A : List (Finset (Fin n))) (T : Finset (Fin n)) : Prop :=\n  ∀ L ∈ A, (T ∩ L).Nonempty\n\n/-- The weight of the minimal hitting sets, normalized by the original list size. -/\nnoncomputable def allaganWeight {n : ℕ} (s : ℕ) (A : List (Finset (Fin n))) : ℝ :=\n  letI := Classical.propDecidable\n  ∑ T ∈ (Finset.univ : Finset (Fin n)).powerset.filter\n      (fun T => allaganHits A T ∧ ∀ Q ⊆ T, allaganHits A Q → Q = T), ((s : ℝ) ^ T.card)⁻¹\n\n/-- Allagan et al., Conjecture 8.3 (sharp adjunction). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n s d : ℕ) (A : List (Finset (Fin n))) (D : Finset (Fin n)),\n    1 ≤ s → d ≤ s → (∀ L ∈ A, L.card = s) → D.card = d →\n      (1 - Real.exp (-((d : ℝ) / s))) * allaganWeight s A ≤\n        allaganWeight s (A ++ [D])\n",
+    "state": "preparing",
+    "target_digest": "13c23b8386ec8ad2523b3632be54e7788d03d0ebed8af6ca1505ab059ad48bcb"
+  },
+  "target_id": "proposition"
+}
