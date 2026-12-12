@@ -24,6 +24,30 @@
           "value": "猜想检验两两不交的列表族在添接时的统一最优下界因子，是否也适用于有交叠的列表族。原文第 8 节说明这类因子如何导出以列表交图的顶点覆盖数表示的权重下界。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty base family and an empty appended set are included. The shared palette may contain new or unused colours, and repeated lists are permitted.",
+        "correspondence": {
+          "conclusion": "The new weight is at least the old weight times one minus the real exponential of the negative size ratio.",
+          "correspondence": "A list of finite subsets of a finite palette preserves indexed membership and repetitions. Relabelling the used colours preserves intersections, cardinalities and minimality.",
+          "definitions": "An inclusion-minimal hitting set meets every member and has no proper hitting subset. The weight is the sum of reciprocal powers of the original list size, with exponent equal to the cardinality of each such set.",
+          "hypotheses": "The finite indexed base family has positive uniform size. The new list is a set of colours with size between zero and the original size.",
+          "reviewer": "site-review-IdGxwyVov9ZLaeXo85FW0_SG4TbRrXTFmsVB7Eieixc",
+          "scope": "The proposition retains the original authors’ full conjecture and its universal range. The later full refutation is credited separately from the original question and the partial results.",
+          "source_statement": "The complete sharp adjunction conjecture on page thirty-six of the versioned paper asks for an exponential lower factor for every permitted indexed family and appended list."
+        },
+        "dependencies": "Section one of the original paper defines the weight. The Lean target uses finite sets, their powersets and the real exponential, and the refutation relies on its own fixed upstream module.",
+        "domains": "The palette size and the two list sizes are natural numbers. Weight and the exponential comparison are real-valued.",
+        "evidence": {
+          "audit_sha256": "2a820767cf250998eb18854cad28cbfde14e10b2fb02dddf340a39a498f91b17",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b84372d9812a7e16d39ebab5be7665d2664e5249c40fd6be4a1183e97620644"
+        },
+        "nonvacuity": "One can take a single original singleton list and append a singleton. The registered refutation also gives an instance satisfying all cardinality hypotheses.",
+        "preparer": "site-publication-edc3ba034f52383d20802dbea2ab49bbce8f6f9c",
+        "reviewer": "site-review-IdGxwyVov9ZLaeXo85FW0_SG4TbRrXTFmsVB7Eieixc",
+        "source_sha256": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816",
+        "target_digest": "13c23b8386ec8ad2523b3632be54e7788d03d0ebed8af6ca1505ab059ad48bcb"
+      },
       "source": {
         "authors": [
           "Julian Allagan",
@@ -38,7 +62,7 @@
         "revision": "edc3ba034f52383d20802dbea2ab49bbce8f6f9c",
         "sha256": "3374e7ca695f74475657a5cab592ca816996cdccc187b34645d67f241cdc7816"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "13c23b8386ec8ad2523b3632be54e7788d03d0ebed8af6ca1505ab059ad48bcb"
     }
   }
